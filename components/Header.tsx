@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BOLDTRAIL_SEARCH_URL, BOLDTRAIL_RENTALS_URL } from '@/lib/constants';
+import { IDX_SEARCH_URL, SHOW_IDX } from '@/lib/brokerage';
 
 const NAV_LINKS = [
   { href: '/#buy', label: 'Buy' },
@@ -23,22 +23,18 @@ export default function Header() {
               {link.label}
             </Link>
           ))}
-          <a
-            href={BOLDTRAIL_SEARCH_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition hover:text-ink"
-          >
-            Search Homes
-          </a>
-          <a
-            href={BOLDTRAIL_RENTALS_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition hover:text-ink"
-          >
-            Search Rentals
-          </a>
+          {/* Hidden until the new brokerage's IDX site exists -- see
+              SHOW_IDX in lib/brokerage.ts. */}
+          {SHOW_IDX && IDX_SEARCH_URL && (
+            <a
+              href={IDX_SEARCH_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-ink"
+            >
+              Search Homes
+            </a>
+          )}
         </nav>
         <Link
           href="/contact"

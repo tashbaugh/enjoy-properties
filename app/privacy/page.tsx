@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
+import { BROKER_NAME } from '@/lib/brokerage';
 
 export const metadata: Metadata = {
   // Bare page name -- the root layout's title.template already appends
   // "| Enjoy Properties"; keeping that suffix here too would double it.
   title: 'Privacy Policy',
-  description: 'How Tyler Ashbaugh, REALTOR® with Texas Premier Realty, LLC, collects, uses, and protects your information on enjoyproperties.us.',
+  description: `How Tyler Ashbaugh, REALTOR® with ${BROKER_NAME}, collects, uses, and protects your information on enjoyproperties.us.`,
   alternates: {
     canonical: '/privacy',
   },
@@ -28,14 +29,14 @@ export default function Privacy() {
         <p className="mt-4 text-sm text-ink-soft">
           Effective Date: August 30, 2026
           <br />
-          Last Updated: September 10, 2026
+          Last Updated: December 1, 2026
         </p>
 
         <p className="mt-8 leading-relaxed text-ink-soft">
           I, Tyler Ashbaugh (&quot;I,&quot; &quot;me,&quot; or &quot;my&quot;), operate the website
           enjoyproperties.us (the &quot;Site&quot;). I am a licensed Texas REALTOR® sales agent
-          (TREC License #833862-SA), sponsored by Texas Premier Realty, LLC (TREC Broker License
-          #9014663-BB), a licensed real estate brokerage. I am an independently contracted sales
+          (TREC License #833862-SA), sponsored by {BROKER_NAME}, a licensed real estate
+          brokerage. I am an independently contracted sales
           agent &mdash; not an employee, member, or owner of the brokerage. This Privacy Policy
           explains how I collect, use, and protect your personal information when you use the Site
           or communicate with me.
@@ -170,7 +171,7 @@ export default function Privacy() {
             </p>
             <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed text-ink-soft">
               <li>
-                <strong className="text-ink">Texas Premier Realty, LLC</strong>, my sponsoring
+                <strong className="text-ink">{BROKER_NAME}</strong>, my sponsoring
                 brokerage, as necessary to facilitate real estate transactions and comply with
                 brokerage recordkeeping obligations
               </li>
@@ -244,7 +245,7 @@ export default function Privacy() {
             <p className="mt-3 leading-relaxed text-ink-soft">
               <strong className="text-ink">Tyler Ashbaugh</strong>
               <br />
-              REALTOR® | Texas Premier Realty, LLC
+              REALTOR® | {BROKER_NAME}
               <br />
               TREC Sales Agent License #833862-SA
               <br />

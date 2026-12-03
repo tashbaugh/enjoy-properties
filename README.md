@@ -2,15 +2,15 @@
 
 Lead generation and client communication platform for a licensed Texas real estate practice. Live at [enjoyproperties.us](https://www.enjoyproperties.us).
 
-Built and operated by [Tyler Ashbaugh](https://www.linkedin.com/in/tylerashbaugh), a REALTOR with Texas Premier Realty and a software engineer of 22 years. This is production software running a real business, not a demo.
+Built and operated by [Tyler Ashbaugh](https://www.linkedin.com/in/tylerashbaugh), a REALTOR® with JBGoodwin Realtors, Inc. and a software engineer of 22 years. Enjoy Properties is his cash flow analysis system, not a brokerage. This is production software running a real business, not a demo.
 
 ---
 
 ## What it does
 
-Captures buyer, seller, renter, and investor leads across several entry points; runs a cash-flow calculator behind an email gate; ingests BoldTrail leads via a Zapier webhook; and drives automated welcome email and SMS follow-up under strict regulatory constraints.
+Captures buyer, seller, renter, and investor leads across several entry points; runs a cash-flow calculator behind an email gate; and drives automated welcome email and SMS follow-up under strict regulatory constraints.
 
-BoldTrail sync is one-way (BoldTrail → Zapier → webhook → Supabase) — leads created on this site aren't written back to BoldTrail. That gap is tracked, not yet built.
+A BoldTrail → Zapier → webhook → Supabase lead sync (`app/api/webhooks/boldtrail-lead`) is dormant as of the brokerage transition below; it stays deployed only to absorb any final deliveries.
 
 ## Stack
 
@@ -26,6 +26,8 @@ npm test
 ```
 
 Requires Node 24.x, matching production, and a Supabase project with the migrations in `supabase/migrations/` applied.
+
+`npm run build` runs `scripts/check-required-assets.mjs` first and fails if `public/iabs.pdf` (the completed TREC IABS form) is missing.
 
 ## Environment variables
 
@@ -84,7 +86,7 @@ Fair Housing applies to an automated welcome message the same way it applies to 
 - Welcome emails are gated on `BROKERAGE_PHYSICAL_ADDRESS` being set. If it's missing the send is skipped and logged as an error, never sent without the CAN-SPAM required address.
 - SMS uses double opt-in that's stricter than required. Even when a lead source carries its own consent checkbox, `sms_consent` stays false until the contact replies YES to a dedicated opt-in text, verified against Twilio's request signature. The flag is captured now and will gate the follow-up SMS sequence, which isn't built yet: the consent model was designed before the feature that needs it.
 - `STOP` and `START` set `sms_opted_out` per contact, checked before every outbound send. `HELP` triggers an informational reply and stores no state.
-- TREC brokerage identification, the IABS link, the Consumer Protection Notice link, and the Fair Housing notice render site-wide via the root layout, including the default 404 page.
+- TREC brokerage identification, the IABS link, the Consumer Protection Notice link, and the Fair Housing notice render site-wide via the root layout, including the default 404 page. Every brokerage-specific value (name, office address, IABS file, IDX URL) comes from `lib/brokerage.ts`, so a sponsor change is a one-file edit plus this README.
 
 ---
 
@@ -93,6 +95,16 @@ Fair Housing applies to an automated welcome message the same way it applies to 
 Vitest, covering the pure-logic and server-only modules carrying real financial, security, or spend-control weight: calculator math, unsubscribe token signing, cron auth, HTML escaping, lead validation, Turnstile verification, the Claude welcome-message fallback, and notify-agent's escaping/rate-capping behavior. Token tests cover tampered signatures, wrong-secret rejection, length mismatch in both directions, and malformed input, not just the round trip.
 
 No component-level tests yet. That's a gap, not a decision.
+
+## Brokerage transition
+
+**2026-12-01:** Sponsoring broker changed from Texas Premier Realty, LLC to JBGoodwin Realtors, Inc. (TREC sales agent license #833862-SA unchanged).
+
+- All site copy, metadata, JSON-LD, the welcome email, and SMS templates now read the broker from `lib/brokerage.ts`.
+- The IABS link points to `/iabs.pdf` (the new brokerage's completed form); the Consumer Protection Notice links to TREC's own hosted copy.
+- The BoldTrail IDX links ("Search Homes", "Search Rentals") were removed. A replacement "Search Homes" link appears once `IDX_SEARCH_URL` is set in `lib/brokerage.ts` and `NEXT_PUBLIC_SHOW_IDX=true`.
+- The BoldTrail lead webhook is dormant (see above). Historical rows sourced from BoldTrail are left as-is.
+- The previous brokerage's name remains only in git history, Supabase migration comments, and this note.
 
 ## Notes for reviewers
 

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { IABS_URL, CONSUMER_PROTECTION_URL } from '@/lib/constants';
+import { CONSUMER_PROTECTION_URL } from '@/lib/constants';
+import { BROKER_LOGO_PATH, BROKER_NAME, IABS_URL, brokerIdentificationLine } from '@/lib/brokerage';
 
 function EqualHousingIcon() {
   return (
@@ -51,16 +52,20 @@ export default function Footer() {
       </div>
       <div className="border-t border-paper/10 px-4 py-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 text-center sm:flex-row sm:justify-center sm:text-left">
-          <Image
-            src="/tpr-logo.png"
-            alt="Texas Premier Realty, LLC"
-            width={140}
-            height={46}
-            className="h-8 w-auto rounded bg-paper px-2 py-1"
-          />
-          <p className="text-sm font-medium text-paper/90">
-            Tyler Ashbaugh, REALTOR® | Texas Premier Realty, LLC | TREC Lic. #833862-SA
-          </p>
+          {/* No placeholder image: until BROKER_LOGO_PATH is set the broker
+              is identified by text only. The identification line below is a
+              single run of text, so agent and broker names always share the
+              same size and weight (TREC §535.155). */}
+          {BROKER_LOGO_PATH && (
+            <Image
+              src={BROKER_LOGO_PATH}
+              alt={BROKER_NAME}
+              width={140}
+              height={46}
+              className="h-8 w-auto rounded bg-paper px-2 py-1"
+            />
+          )}
+          <p className="text-sm font-medium text-paper/90">{brokerIdentificationLine()}</p>
         </div>
         <div className="mt-2 flex flex-col items-center gap-1 text-center text-xs text-paper/60">
           <a

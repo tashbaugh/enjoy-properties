@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { loadFraunces, loadInter } from '@/lib/og-font';
 import { OG_IMAGE_WIDTH, OG_IMAGE_HEIGHT, OG_IMAGE_ALT } from '@/lib/constants';
+import { AGENT_LICENSE, AGENT_NAME, BROKER_NAME } from '@/lib/brokerage';
 
 // Shared with lib/constants.ts's BASE_OPENGRAPH.images, which
 // references this file by URL rather than through the file-convention
@@ -12,8 +13,8 @@ export const alt = OG_IMAGE_ALT;
 
 const TITLE = 'Enjoy Properties';
 const TAGLINE = 'San Antonio Real Estate, Done Right';
-const BROKERAGE_LINE_1 = 'Tyler Ashbaugh, REALTOR® · Texas Premier Realty, LLC';
-const BROKERAGE_LINE_2 = 'TREC Lic. #833862-SA';
+const BROKERAGE_LINE_1 = `${AGENT_NAME}, REALTOR® · ${BROKER_NAME}`;
+const BROKERAGE_LINE_2 = `TREC Lic. #${AGENT_LICENSE}`;
 const BODY_TEXT = `${TAGLINE}${BROKERAGE_LINE_1}${BROKERAGE_LINE_2}`;
 
 // Default OG image for every route that doesn't define its own more

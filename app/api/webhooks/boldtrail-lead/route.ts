@@ -1,5 +1,13 @@
+// DORMANT (as of 2026-12-01): BoldTrail access ends with the move from
+// the previous brokerage to the current sponsor (see lib/brokerage.ts).
+// Kept deployed, not deleted, so any final Zapier deliveries still land
+// with idempotency intact; no new BoldTrail leads are expected. Remove
+// once the Zap is turned off and BOLDTRAIL_WEBHOOK_SECRET is retired.
+// Only the opt-in SMS copy below reads the broker name -- from
+// lib/brokerage.ts, so stray texts still identify the current broker.
 import { NextRequest, NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
+import { brokerNameEndingSentence } from '@/lib/brokerage';
 import { sendEmail } from '@/lib/resend';
 import { sendSms } from '@/lib/twilio';
 import { draftWelcomeMessageSlots } from '@/lib/claude-welcome-message';
@@ -224,7 +232,7 @@ export async function POST(request: NextRequest) {
       // insufficient for a Twilio send under Tyler's own identity.
       // sms_consent stays false until an affirmative reply flips it
       // (app/api/webhooks/twilio-inbound).
-      const body = `Hi ${firstName || 'there'}, it's Tyler Ashbaugh with Texas Premier Realty. Reply YES to get home search texts and updates. Msg & data rates may apply. Msg frequency varies. Reply STOP to opt out.`;
+      const body = `Hi ${firstName || 'there'}, it's Tyler Ashbaugh with ${brokerNameEndingSentence()} Reply YES to get home search texts and updates. Msg & data rates may apply. Msg frequency varies. Reply STOP to opt out.`;
       await sendSms({ to: payload.phone, body });
       await supabaseAdmin.from('interactions').insert({
         contact_id: contactId,
