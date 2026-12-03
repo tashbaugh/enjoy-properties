@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import twilio from 'twilio';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { normalizePhone } from '@/lib/phone';
+import { brokerNameEndingSentence } from '@/lib/brokerage';
 
 // Twilio's own request signature is the security boundary here (not a
 // shared secret, unlike the BoldTrail webhook) -- Twilio signs every
@@ -71,7 +72,7 @@ export async function POST(request: NextRequest) {
     await supabaseAdmin.from('contacts').update({ sms_consent: true }).eq('id', contact.id);
     replyText = "You're all set -- I'll text you when I find homes that match what you're looking for. Reply STOP anytime to opt out.";
   } else if (body === 'HELP') {
-    replyText = 'Tyler Ashbaugh, Texas Premier Realty. Msg & data rates may apply. Reply STOP to opt out. Call (210) 419-2016 for help.';
+    replyText = `Tyler Ashbaugh, ${brokerNameEndingSentence()} Msg & data rates may apply. Reply STOP to opt out. Call (210) 419-2016 for help.`;
   }
 
   const twiml = replyText

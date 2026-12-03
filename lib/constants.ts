@@ -1,22 +1,12 @@
-// Single source of truth -- TPR's own hosted copy, so this stays current
-// whenever they update the form. Used in the site footer and in any
-// automated communication that needs to reference it (e.g. the welcome
-// email), per the TREC IABS requirement.
-export const IABS_URL = 'https://tprofficeinfo.com/wp-content/uploads/2026/01/2026-IABS-Updated.pdf';
+// Brokerage-specific values (broker name, IABS form, IDX search URL)
+// live in lib/brokerage.ts.
 
-// Single source of truth -- TPR's own hosted copy, so this stays current
-// whenever they update the form. Required on a license holder's website
-// per TREC's Consumer Protection Notice rule.
-export const CONSUMER_PROTECTION_URL = 'https://tprofficeinfo.com/wp-content/uploads/2023/12/Consumer-Protection-Notice.pdf';
-
-// Tyler's BoldTrail IDX site -- used by the header's "Search Homes" /
-// "Search Rentals" links.
-export const BOLDTRAIL_SEARCH_URL = 'https://tylerashbaugh.texaspremierrealty.com/';
-
-// Pre-filtered BoldTrail rentals search for the San Antonio / New
-// Braunfels metro. Kept exactly as generated/tested -- do not
-// re-encode, reorder params, or otherwise "clean up" this string.
-export const BOLDTRAIL_RENTALS_URL = 'https://tylerashbaugh.texaspremierrealty.com/index.php?advanced=1&display=San+Antonio-New+Braunfels&min=0&max=100000000&beds=0&baths=0&types%5B%5D=32&statuses%5B%5D=0&minfootage=0&maxfootage=30000&minacres=0&maxacres=0&yearbuilt=0&maxyearbuilt=0&walkscore=0&keywords=&pak=metropolitan+area%3Ag50_9v1zkm24&sortby=listings.price+ASC&rtype=map';
+// TREC's own hosted copy of the Consumer Protection Notice -- the exact
+// PDF linked from https://www.trec.texas.gov/forms/consumer-protection-notice.
+// Brokerage-neutral, so it survives a sponsor change. Required on a
+// license holder's website per TREC's Consumer Protection Notice rule.
+// If TREC revises the form (new filename), update this from that page.
+export const CONSUMER_PROTECTION_URL = 'https://www.trec.texas.gov/sites/default/files/pdf-forms/CN%201-5_0.pdf';
 
 // Canonical production origin -- used for metadataBase (app/layout.tsx),
 // robots.ts, and sitemap.ts, so the domain lives in exactly one place.

@@ -3,6 +3,7 @@ import ContactForm from '@/components/ContactForm';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbJsonLd } from '@/lib/structured-data';
 import { BASE_OPENGRAPH, BASE_TWITTER } from '@/lib/constants';
+import { BROKER_NAME } from '@/lib/brokerage';
 
 const SOCIAL_TITLE = 'Get in Touch';
 const SOCIAL_DESCRIPTION =
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   // Bare page name -- the root layout's title.template already appends
   // "| Enjoy Properties"; keeping that suffix here too would double it.
   title: 'Contact',
-  description: 'Get in touch with Tyler Ashbaugh, REALTOR® with Texas Premier Realty, about buying, renting, or listing a rental in San Antonio.',
+  description: `Get in touch with Tyler Ashbaugh, REALTOR® with ${BROKER_NAME}, about buying, renting, or listing a rental in San Antonio.`,
   alternates: {
     canonical: '/contact',
   },

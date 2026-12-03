@@ -4,6 +4,7 @@ import ContactForm from '@/components/ContactForm';
 import { JsonLd } from '@/components/JsonLd';
 import { realEstateAgentJsonLd } from '@/lib/structured-data';
 import { BASE_OPENGRAPH, BASE_TWITTER } from '@/lib/constants';
+import { BROKER_NAME, brokerNameEndingSentence } from '@/lib/brokerage';
 
 const SOCIAL_TITLE = 'San Antonio Real Estate, Done Right';
 const SOCIAL_DESCRIPTION =
@@ -65,14 +66,14 @@ export default function Home() {
               />
               <div>
                 <p className="text-sm font-semibold text-ink">Tyler Ashbaugh</p>
-                <p className="text-xs text-ink-soft">REALTOR® · Texas Premier Realty</p>
+                <p className="text-xs text-ink-soft">REALTOR® · {BROKER_NAME}</p>
               </div>
             </div>
             <h1 className="mt-6 font-display text-4xl font-semibold tracking-tight text-ink sm:text-5xl">
               San Antonio Real Estate, Done Right
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
-              I&apos;m Tyler Ashbaugh, a licensed Texas REALTOR® with Texas Premier Realty.
+              I&apos;m Tyler Ashbaugh, a licensed Texas REALTOR® with {brokerNameEndingSentence()}{' '}
               I&apos;ve also spent 22 years as a software engineer — work I still do alongside
               real estate — and I bring that same analytical, no-nonsense approach to helping
               you buy, sell, or lease in San Antonio. No pressure, no fluff, just clear numbers

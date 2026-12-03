@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { JsonLd } from '@/components/JsonLd';
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/structured-data';
 import { BASE_OPENGRAPH, BASE_TWITTER } from '@/lib/constants';
+import { AGENT_LICENSE, BROKER_NAME } from '@/lib/brokerage';
 
 const SOCIAL_TITLE = 'San Antonio Real Estate FAQ';
 const SOCIAL_DESCRIPTION =
@@ -15,7 +16,7 @@ const SOCIAL_DESCRIPTION =
 export const metadata: Metadata = {
   title: 'FAQ',
   description:
-    'Answers to common questions about working with Tyler Ashbaugh, REALTOR® with Texas Premier Realty, on buying, selling, renting, or investing in San Antonio.',
+    `Answers to common questions about working with Tyler Ashbaugh, REALTOR® with ${BROKER_NAME}, on buying, selling, renting, or investing in San Antonio.`,
   alternates: {
     canonical: '/faq',
   },
@@ -44,7 +45,7 @@ const FAQ_ITEMS = [
   {
     question: 'Who is Tyler Ashbaugh?',
     answer:
-      "I'm a licensed Texas REALTOR® with Texas Premier Realty, LLC (TREC Lic. #833862-SA), serving San Antonio and the surrounding area. I've also spent 22 years as a software engineer -- work I still do alongside real estate -- and I bring that same analytical approach to helping clients buy, sell, rent, or invest.",
+      `I'm a licensed Texas REALTOR® with ${BROKER_NAME} (TREC Lic. #${AGENT_LICENSE}), serving San Antonio and the surrounding area. I've also spent 22 years as a software engineer -- work I still do alongside real estate -- and I bring that same analytical approach to helping clients buy, sell, rent, or invest.`,
   },
   {
     question: 'What areas does Tyler Ashbaugh serve?',
@@ -73,7 +74,7 @@ const FAQ_ITEMS = [
   {
     question: 'Is Tyler Ashbaugh a licensed REALTOR®?',
     answer:
-      'Yes -- TREC Lic. #833862-SA, affiliated with Texas Premier Realty, LLC, and held to the REALTOR® Code of Ethics.',
+      `Yes -- TREC Lic. #${AGENT_LICENSE}, affiliated with ${BROKER_NAME}, and held to the REALTOR® Code of Ethics.`,
   },
   {
     question: 'Will I get texted automatically if I fill out a form?',

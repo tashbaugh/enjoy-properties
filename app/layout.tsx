@@ -7,12 +7,13 @@ import Footer from '@/components/Footer';
 import { JsonLd } from '@/components/JsonLd';
 import { websiteJsonLd } from '@/lib/structured-data';
 import { SITE_URL, SITE_NAME, BASE_OPENGRAPH, BASE_TWITTER } from '@/lib/constants';
+import { BROKER_NAME } from '@/lib/brokerage';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-fraunces' });
 
 const SITE_DESCRIPTION =
-  'Buy, sell, rent, or invest in San Antonio real estate with Tyler Ashbaugh, REALTOR® with Texas Premier Realty — real market data, no hype.';
+  `Buy, sell, rent, or invest in San Antonio real estate with Tyler Ashbaugh, REALTOR® with ${BROKER_NAME} — real market data, no hype.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
