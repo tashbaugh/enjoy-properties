@@ -137,7 +137,7 @@ export default function ContactForm({ source, contactType, sourceDetail, tags, s
       <p className="text-xs leading-relaxed text-ink-soft/70">
         By providing your phone number, you agree to receive text messages from Tyler Ashbaugh,
         {' '}{BROKER_NAME} regarding your inquiry. Message frequency varies. Message and data
-        rates may apply. Reply STOP to unsubscribe at any time. See our{' '}
+        rates may apply. Reply STOP to unsubscribe at any time. See my{' '}
         <Link href="/privacy" className="underline hover:text-gold">Privacy Policy</Link> and{' '}
         <Link href="/terms" className="underline hover:text-gold">Terms</Link>.
       </p>
