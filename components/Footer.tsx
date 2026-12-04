@@ -1,7 +1,23 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { CONSUMER_PROTECTION_URL } from '@/lib/constants';
-import { BROKER_LOGO_PATH, BROKER_NAME, IABS_URL, brokerIdentificationLine } from '@/lib/brokerage';
+import {
+  BROKER_LOGO_ALT,
+  BROKER_LOGO_REVERSED_URL,
+  BROKER_LOGO_URL,
+  IABS_URL,
+  brokerIdentificationLine,
+} from '@/lib/brokerage';
+
+// The footer background is dark (bg-ink), so it uses the reversed
+// (white-text) logo. If only the standard dark-text logo is configured,
+// it gets a light backing so it doesn't vanish into the background.
+// Nothing renders while NEXT_PUBLIC_BROKER_LOGO_URL is unset.
+const FOOTER_LOGO = BROKER_LOGO_URL
+  ? BROKER_LOGO_REVERSED_URL
+    ? { src: BROKER_LOGO_REVERSED_URL, className: 'h-10 w-auto' }
+    : { src: BROKER_LOGO_URL, className: 'h-10 w-auto rounded bg-paper px-2 py-1' }
+  : null;
 
 function EqualHousingIcon() {
   return (
@@ -52,17 +68,19 @@ export default function Footer() {
       </div>
       <div className="border-t border-paper/10 px-4 py-6">
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 text-center sm:flex-row sm:justify-center sm:text-left">
-          {/* No placeholder image: until BROKER_LOGO_PATH is set the broker
-              is identified by text only. The identification line below is a
-              single run of text, so agent and broker names always share the
-              same size and weight (TREC §535.155). */}
-          {BROKER_LOGO_PATH && (
+          {/* The identification line stays a single run of text, so agent
+              and broker names always share the same size and weight (TREC
+              §535.155); the logo is in addition to it. Rendered 40px tall
+              with width auto, so the browser keeps the hosted file's own
+              aspect ratio -- width/height below only reserve layout space
+              and pick the srcset size. */}
+          {FOOTER_LOGO && (
             <Image
-              src={BROKER_LOGO_PATH}
-              alt={BROKER_NAME}
-              width={140}
-              height={46}
-              className="h-8 w-auto rounded bg-paper px-2 py-1"
+              src={FOOTER_LOGO.src}
+              alt={BROKER_LOGO_ALT}
+              width={160}
+              height={40}
+              className={FOOTER_LOGO.className}
             />
           )}
           <p className="text-sm font-medium text-paper/90">{brokerIdentificationLine()}</p>
