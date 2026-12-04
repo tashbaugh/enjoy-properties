@@ -25,9 +25,15 @@ export const BROKER_OFFICE_ADDRESS = {
   addressCountry: 'US',
 } as const;
 
-// Pending: set to a path under /public/brokerage/ once the logo is
-// added. While null, the footer renders the broker name as text only.
-export const BROKER_LOGO_PATH: string | null = null;
+// Broker logos are hosted outside this repo (Supabase Storage public
+// bucket) and never committed. Standard = dark text, for light
+// backgrounds; reversed = white text on transparent, for dark
+// backgrounds. NEXT_PUBLIC_* values are inlined at build time, so a
+// change needs a redeploy. The host must match images.remotePatterns in
+// next.config.ts. While unset, no logo renders anywhere.
+export const BROKER_LOGO_URL = process.env.NEXT_PUBLIC_BROKER_LOGO_URL || null;
+export const BROKER_LOGO_REVERSED_URL = process.env.NEXT_PUBLIC_BROKER_LOGO_REVERSED_URL || null;
+export const BROKER_LOGO_ALT = 'JB Goodwin REALTORS';
 
 // Pending: set once the new IDX search site is live. The header's
 // "Search Homes" link renders only when this is set AND
